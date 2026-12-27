@@ -1,34 +1,39 @@
-# VLESS → Surge 转换脚本
+# VLESS → Surge 转换模块
 
-把机场通用订阅（base64 的 `vless://` 列表）直接转换成 Surge 可用的 `[Proxy]` 格式。
+把机场通用 VLESS 订阅（base64 `vless://`）转换成 Surge 可用节点。
 
-**不需要 MitM，不需要 Sub-Store 模块。**
+**不需要一直开着 MitM / Sub-Store。**
+
+## 安装模块（推荐）
+
+在 Surge 中安装模块：
+
+```
+https://raw.githubusercontent.com/thebestthing/vless-to-surge/main/vless-to-surge.sgmodule
+```
+
+安装后可在模块参数里修改你的订阅链接。
 
 ## 使用方法
 
-### 方法 1：浏览器（最简单）
+1. 安装并启用模块
+2. 在首页 **面板（Panel）** 找到「VLESS 转换」
+3. 点击运行
+4. 转换成功后会弹出通知，节点列表会保存到本地
+5. 打开 **脚本 → 脚本记录** 或使用 `$persistentStore` 查看完整结果，复制到你的配置 `[Proxy]` 段
 
-1. 打开任意网页，按 `F12` 打开开发者工具
-2. 切到 **Console（控制台）**
-3. 打开下面链接，复制全部代码：
-   https://raw.githubusercontent.com/thebestthing/vless-to-surge/main/convert.js
-4. 粘贴到控制台回车运行
-5. 把输出的节点配置复制到你的 Surge 配置文件 `[Proxy]` 段即可
+也可以手动在脚本里运行 `VLESS Convert`。
 
-### 方法 2：Node.js
+## 手动浏览器方式（备用）
 
-```bash
-node convert.js
-```
+如果不想用模块，也可以直接在浏览器控制台运行：
 
-### 修改订阅地址
-
-打开 `convert.js`，修改第一行的 `subUrl` 为你自己的机场订阅链接。
+https://raw.githubusercontent.com/thebestthing/vless-to-surge/main/convert.js
 
 ## 说明
 
-- 自动过滤「剩余流量」「套餐到期」等提示节点
-- 支持 **REALITY + Vision** 和 **WS + TLS** 两种常见格式
-- 输出可直接用于 Surge iOS / Mac
+- 自动过滤流量 / 到期提示节点
+- 支持 REALITY + Vision 和 WS + TLS
+- 纯本地转换，不依赖常开 MitM
 
-仓库地址：https://github.com/thebestthing/vless-to-surge
+仓库：https://github.com/thebestthing/vless-to-surge
